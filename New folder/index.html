@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hanna Mae Baliwag | Portfolio</title>
+
+  <!-- connection ng CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="portfolio-page">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="site-header">
+      <a href="#home" class="site-logo" aria-label="Go to home section">
+        <span class="logo-accent"></span>
+        <span class="logo-text">HM</span>
+      </a>
+
+      <nav class="site-navigation" aria-label="Main navigation">
+        <ul class="navigation-list">
+          <li><a href="#home">HOME</a></li>
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#skills">SKILLS</a></li>
+          <li><a href="#projects">PROJECTS</a></li>
+          <li><a href="#experience">EXPERIENCE</a></li>
+          <li><a href="#contact">CONTACT</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO SECTION -->
+      <section class="hero-section" id="home">
+        <figure class="hero-portrait-wrapper">
+          <img
+            src="assets/hanna-hero-photo.png"
+            alt="Portrait of Hanna Mae Baliwag"
+            class="hero-portrait"
+          />
+        </figure>
+
+        <div class="hero-content">
+          <p class="hero-introduction">Hi, I am</p>
+          <h1>Hanna Mae Baliwag</h1>
+          <p class="hero-role">STUDENT DESIGNER</p>
+          <p class="hero-description">
+            Computer Engineering Technology student passionate about design, technology,
+            and functional web experiences.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="primary-button">See Projects</a>
+            <a href="#contact" class="secondary-button">Contact Me</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section class="section-block about-section" id="about">
+        <header class="section-heading" data-watermark="LEARN MORE ABOUT ME">
+          <span class="section-line"></span>
+          <span class="section-dot"></span>
+          <h2>ABOUT ME</h2>
+          <span class="section-dot"></span>
+          <span class="section-line"></span>
+        </header>
+
+        <div class="about-content">
+          <!-- FLIP BADGE SA ABOUT SECTION -->
+<button
+  type="button"
+  class="experience-badge flip-badge"
+  aria-label="Click to flip badge and show photo"
+  onclick="this.classList.toggle('badge-flipped')"
+>
+  <span class="badge-inner">
+    <!-- FRONT SIDE: 17 YEARS BADGE -->
+    <span class="badge-face badge-front">
+      <span class="badge-name">HANNA MAE</span>
+      <strong class="badge-number">17</strong>
+      <span class="badge-caption">Years of Experience</span>
+    </span>
+
+    <!-- BACK SIDE: PHOTO -->
+    <span class="badge-face badge-back">
+      <img
+        src="assets/hanna-hero-photo.png"
+        alt="Hanna Mae Baliwag profile photo"
+        class="badge-photo"
+      />
+      <span class="badge-back-text">Hanna Mae Baliwag</span>
+    </span>
+  </span>
+</button>
+          <article class="about-text-card">
+            <h3>Who <span>Am I?</span></h3>
+            <p>
+              I am a 2nd-year Bachelor of Computer Engineering Technology student at
+              Batangas State University - TNEU Lipa Campus. I am interested in design,
+              technology, basic front-end development, and problem-solving. As a student,
+              I continue to improve my skills in HTML, CSS, C++, system concepts, and
+              digital design tools. I enjoy creating organized and functional outputs
+              that combine creativity, technical knowledge, and clear presentation.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- EDUCATION AND EXPERTISE -->
+      <section class="section-block education-expertise-section">
+        <header class="section-heading compact-heading" data-watermark="EDUCATION &amp; EXPERTISE">
+          <h2>My Education &amp; Expertise</h2>
+        </header>
+
+        <div class="info-card-grid">
+          <article class="info-card education-card">
+            <header class="info-card-header">
+              <span class="round-icon" aria-hidden="true"></span>
+              <h3>EDUCATION</h3>
+            </header>
+
+            <ul class="education-list">
+              <li>
+                <span>Batangas State University - TNEU</span>
+                <strong>2024-Present</strong>
+              </li>
+
+              <li>
+                <span>Bachelor of Computer Engineering Technology</span>
+                <strong>2nd Year</strong>
+              </li>
+
+              <li>
+                <span>Callejon National High School</span>
+                <strong>2022-2024</strong>
+              </li>
+
+              <li>
+                <span>Pansol Integrated National High School</span>
+                <strong>2018-2022</strong>
+              </li>
+
+              <li>
+                <span>Consistent Dean’s Lister</span>
+                <strong>3 Sems</strong>
+              </li>
+            </ul>
+          </article>
+
+          <article class="info-card expertise-card">
+            <header class="info-card-header">
+              <span class="round-icon expertise-icon" aria-hidden="true">✺</span>
+              <h3>EXPERTISE</h3>
+            </header>
+
+            <ul class="expertise-list">
+              <li>
+                <span class="expertise-thumb ux-icon">UI</span>
+                <span>
+                  <strong>UI/UX Design</strong>
+                  <small>Creating simple, clean, and user-friendly digital layouts.</small>
+                </span>
+              </li>
+
+              <li>
+                <span class="expertise-thumb app-icon">WEB</span>
+                <span>
+                  <strong>Web Design</strong>
+                  <small>Designing basic web pages using HTML, CSS, and layout principles.</small>
+                </span>
+              </li>
+
+              <li>
+                <span class="expertise-thumb web-icon">SYS</span>
+                <span>
+                  <strong>System Concepts</strong>
+                  <small>Understanding basic computer systems and troubleshooting.</small>
+                </span>
+              </li>
+
+              <li>
+                <span class="expertise-thumb wire-icon">DOC</span>
+                <span>
+                  <strong>Project Documentation</strong>
+                  <small>Organizing objectives, features, process, and results.</small>
+                </span>
+              </li>
+            </ul>
+
+            <button type="button" class="load-more-button certification-load-button" id="showMoreCertificates">
+  LOAD MORE ↓
+</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- SKILLS SECTION -->
+      <section class="section-block skills-section" id="skills">
+        <header class="section-heading skills-heading" data-watermark="LEARN ABOUT MY SKILLS">
+          <span class="section-line"></span>
+          <span class="section-dot"></span>
+          <h2>MY SKILLS</h2>
+          <span class="section-dot"></span>
+          <span class="section-line"></span>
+        </header>
+
+        <div class="skills-panel">
+          <h3>Know What I Bring to Every PROJECT</h3>
+
+          <div class="skills-grid">
+            <article class="skill-list-card">
+              <h4>Soft Skills</h4>
+              <ul>
+                <li>Communication</li>
+                <li>Teamwork</li>
+                <li>Active Listening</li>
+                <li>Problem Solving</li>
+                <li>Leadership</li>
+                <li>Time Management</li>
+                <li>Adaptability</li>
+                <li>Willingness to Learn</li>
+              </ul>
+            </article>
+
+            <!-- SKILLS SLIDESHOW -->
+            <figure class="skill-illustration-wrapper skill-slideshow">
+              <button
+                type="button"
+                class="slider-arrow slider-arrow-left"
+                id="previousSkillSlide"
+                aria-label="Previous skill image"
+              >
+                ‹
+              </button>
+
+              <img
+                src="assets/skill-slide-1.jpg"
+                alt="Skills slideshow image"
+                class="skill-slide-image"
+                id="skillSlideImage"
+              />
+
+              <button
+                type="button"
+                class="slider-arrow slider-arrow-right"
+                id="nextSkillSlide"
+                aria-label="Next skill image"
+              >
+                ›
+              </button>
+
+              <div class="skill-slide-dots">
+                <button type="button" class="skill-slide-dot active-skill-dot" data-skill-slide="0" aria-label="Slide 1"></button>
+                <button type="button" class="skill-slide-dot" data-skill-slide="1" aria-label="Slide 2"></button>
+                <button type="button" class="skill-slide-dot" data-skill-slide="2" aria-label="Slide 3"></button>
+                <button type="button" class="skill-slide-dot" data-skill-slide="3" aria-label="Slide 4"></button>
+              </div>
+            </figure>
+
+            <article class="skill-list-card">
+              <h4>Technical Skills</h4>
+              <ul>
+                <li>C++</li>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>Basic Front-End Development</li>
+                <li>Visual Studio Code</li>
+                <li>Git/GitHub</li>
+                <li>MS Office Suite</li>
+                <li>Google Workspace</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section class="section-block projects-section" id="projects">
+        <header class="section-heading projects-heading" data-watermark="LEARN ABOUT MY WORKS">
+          <span class="section-line"></span>
+          <span class="section-dot"></span>
+          <h2>PROJECTS</h2>
+          <span class="section-dot"></span>
+          <span class="section-line"></span>
+        </header>
+
+        <div class="project-filter-group" aria-label="Project filters">
+          <button type="button" class="filter-button active-filter" data-filter="all">ALL</button>
+          <button type="button" class="filter-button" data-filter="web-apps">WEB APPS</button>
+          <button type="button" class="filter-button" data-filter="multimedia">MULTIMEDIA</button>
+          <button type="button" class="filter-button" data-filter="school">SCHOOL</button>
+        </div>
+
+        <div class="project-card-grid">
+          <article class="project-card" data-project-category="school">
+            <h3>RISK RANGER</h3>
+            <figure>
+              <img src="assets/project-1-thumb.png" alt="Risk Ranger project preview" />
+            </figure>
+            <p>
+              A school project focused on safety awareness, risk prevention, and
+              workplace hazard identification through an organized digital concept.
+            </p>
+            <button type="button" class="view-project-button" data-project-id="project-1">
+              VIEW <span>➜</span>
+            </button>
+          </article>
+
+          <article class="project-card" data-project-category="web-apps">
+            <h3>CAMPUS TASK TRACKER</h3>
+            <figure>
+              <img src="assets/project-2-thumb.jpg" alt="Campus Task Tracker project preview" />
+            </figure>
+            <p>
+              A student concept system designed to help learners organize academic
+              tasks, deadlines, reminders, and project requirements.
+            </p>
+            <button type="button" class="view-project-button" data-project-id="project-2">
+              VIEW <span>➜</span>
+            </button>
+          </article>
+
+          <article class="project-card" data-project-category="web-apps">
+            <h3>STUDENT PORTFOLIO</h3>
+            <figure>
+              <img src="assets/project-3-thumb.jpg" alt="Student Portfolio project preview" />
+            </figure>
+            <p>
+              A responsive personal website created to present my background, skills,
+              projects, education, experience, and contact information.
+            </p>
+            <button type="button" class="view-project-button" data-project-id="project-3">
+              VIEW <span>➜</span>
+            </button>
+          </article>
+
+          <article class="project-card" data-project-category="multimedia">
+            <h3>TECH SAFETY GUIDE</h3>
+            <figure>
+              <img src="assets/project-4-thumb.jpg" alt="Tech Safety Guide project preview" />
+            </figure>
+            <p>
+              A mobile app concept that provides simple safety reminders, basic
+              troubleshooting tips, and emergency response information.
+            </p>
+            <button type="button" class="view-project-button" data-project-id="project-4">
+              VIEW <span>➜</span>
+            </button>
+          </article>
+        </div>
+<button type="button" class="load-more-button small-load-button expertise-load-button">
+  LOAD MORE
+</button>
+        
+      </section>
+
+      <!-- EXPERIENCE SECTION -->
+      <section class="section-block experience-section" id="experience">
+        <header class="section-heading experience-heading" data-watermark="LEARN ABOUT MY EXPERIENCE">
+          <span class="section-line"></span>
+          <span class="section-dot"></span>
+          <h2>EXPERIENCE</h2>
+          <span class="section-dot"></span>
+          <span class="section-line"></span>
+        </header>
+
+        <div class="experience-panel">
+          <h3>Know My Journey in Design and Growth</h3>
+
+          <div class="journey-card-grid">
+            <article class="journey-card">
+              <h4>SCHOOL</h4>
+              <ul>
+                <li>Consistent Dean’s Lister for three consecutive semesters</li>
+                <li>Vice President of ACETS</li>
+                <li>Practiced programming using C++</li>
+                <li>Created academic outputs related to technology</li>
+                <li>Improved skills in documentation and presentation</li>
+                <li>Developed problem-solving and analytical thinking</li>
+                <li>Applied teamwork and leadership in school activities</li>
+              </ul>
+            </article>
+
+            <article class="journey-card">
+              <h4>INTERNSHIP</h4>
+              <ul>
+                <li>Completed Work Immersion at an Engineering Office</li>
+                <li>Gained exposure to workplace tasks and routines</li>
+                <li>Observed professional communication and teamwork</li>
+                <li>Practiced responsibility and punctuality</li>
+                <li>Assisted with simple assigned office activities</li>
+                <li>Learned the importance of workplace safety</li>
+                <li>Used the experience as preparation for future training</li>
+              </ul>
+            </article>
+
+            <article class="journey-card">
+              <h4>WORK</h4>
+              <ul>
+                <li>No formal work experience yet</li>
+                <li>Currently building skills through academic projects</li>
+                <li>Learning HTML, CSS, C++, and basic front-end development</li>
+                <li>Practicing design using Canva and digital tools</li>
+                <li>Developing technical writing and presentation skills</li>
+                <li>Open to student-friendly training opportunities</li>
+                <li>Continuously improving as a technology student</li>
+              </ul>
+            </article>
+          </div>
+<!-- CERTIFICATION -->
+<section class="certification-section" aria-labelledby="certificationTitle">
+  <h3 id="certificationTitle">CERTIFICATION</h3>
+
+  <div class="certification-grid" id="certificateGrid">
+    <button
+      type="button"
+      class="certification-item"
+      data-certificate-image="assets/cert-1.jpg"
+      data-certificate-title="Basic Occupational Safety for SO 2"
+    >
+      <img src="assets/cert-1.jpg" alt="Basic Occupational Safety certificate preview" />
+      <span>Basic Occupational Safety for SO 2</span>
+    </button>
+
+    <button
+      type="button"
+      class="certification-item"
+      data-certificate-image="assets/cert-2.jpg"
+      data-certificate-title="Work Immersion - Engineering Office"
+    >
+      <img src="assets/cert-2.jpg" alt="Work Immersion certificate preview" />
+      <span>Work Immersion - Engineering Office</span>
+    </button>
+
+    <button
+      type="button"
+      class="certification-item"
+      data-certificate-image="assets/cert-3.jpg"
+      data-certificate-title="School of Leaders 1"
+    >
+      <img src="assets/cert-3.jpg" alt="School of Leaders 1 certificate preview" />
+      <span>School of Leaders 1</span>
+    </button>
+
+    <button
+      type="button"
+      class="certification-item"
+      data-certificate-image="assets/cert-4.jpg"
+      data-certificate-title="School of Leaders 2"
+    >
+      <img src="assets/cert-4.jpg" alt="School of Leaders 2 certificate preview" />
+      <span>School of Leaders 2</span>
+    </button>
+
+    <button
+      type="button"
+      class="certification-item"
+      data-certificate-image="assets/cert-5.jpg"
+      data-certificate-title="Dean’s Lister Recognition"
+    >
+      <img src="assets/cert-5.jpg" alt="Dean’s Lister certificate preview" />
+      <span>Dean’s Lister Recognition</span>
+    </button>
+
+    <button
+      type="button"
+      class="certification-item"
+      data-certificate-image="assets/cert-6.jpg"
+      data-certificate-title="Academic and Leadership Award"
+    >
+      <img src="assets/cert-6.jpg" alt="Academic and leadership certificate preview" />
+      <span>Academic and Leadership Award</span>
+    </button>
+
+    <!-- hidden muna ito, lalabas kapag click LOAD MORE -->
+    <button
+      type="button"
+      class="certification-item extra-certificate"
+      data-certificate-image="assets/cert-7.jpg"
+      data-certificate-title="Additional Certificate 1"
+    >
+      <img src="assets/cert-7.jpg" alt="Additional certificate 1 preview" />
+      <span>Additional Certificate 1</span>
+    </button>
+
+    <button
+      type="button"
+      class="certification-item extra-certificate"
+      data-certificate-image="assets/cert-8.jpg"
+      data-certificate-title="Additional Certificate 2"
+    >
+      <img src="assets/cert-8.jpg" alt="Additional certificate 2 preview" />
+      <span>Additional Certificate 2</span>
+    </button>
+  </div>
+
+  <button
+    type="button"
+    class="load-more-button certification-load-button"
+    onclick="document.getElementById('certificateGrid').classList.add('certificates-expanded'); this.textContent='ALL CERTIFICATES SHOWN'; this.disabled=true;"
+  >
+    LOAD MORE ↓
+  </button>
+</section>
+      
+      <!-- ==============================
+  CONTACT SECTION
+  ito yung social media and contact information
+=============================== -->
+<section class="section-block contact-section" id="contact">
+  <header class="section-heading contact-heading" data-watermark="CONTACT WITH ME">
+    <span class="section-line"></span>
+    <span class="section-dot"></span>
+    <h2>CONTACT</h2>
+    <span class="section-dot"></span>
+    <span class="section-line"></span>
+  </header>
+
+  <div class="contact-card-grid">
+    <!-- SOCIAL MEDIA CARD -->
+    <article class="contact-card social-media-card">
+      <h3>SOCIAL MEDIA</h3>
+
+      <ul class="social-media-list">
+        <li>
+          <span class="social-icon facebook-icon">f</span>
+          <a
+            href="https://www.facebook.com/login"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Hanna Mae Pagdilao Baliwag
+          </a>
+        </li>
+
+        <li>
+          <span class="social-icon instagram-icon">◎</span>
+          <a
+            href="https://www.instagram.com/accounts/login/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            hannamae.baliwag
+          </a>
+        </li>
+
+        <li>
+          <span class="social-icon telegram-icon">➤</span>
+          <a
+            href="https://web.telegram.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Hanna Mae Baliwag
+          </a>
+        </li>
+
+        <li>
+          <span class="social-icon viber-icon">☏</span>
+          <a
+            href="https://www.viber.com/en/download/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Hanna Mae Baliwag
+          </a>
+        </li>
+      </ul>
+    </article>
+
+    <!-- CONTACT ME CARD -->
+    <article class="contact-card direct-contact-card">
+      <h3>CONTACT ME</h3>
+
+      <address class="contact-info-list">
+        <p>
+          <span class="contact-info-icon">✉</span>
+          <a href="mailto:hannamaebaliwag@gmail.com">
+            hannamaebaliwag@gmail.com
+          </a>
+        </p>
+
+        <p>
+          <span class="contact-info-icon">☏</span>
+          <a href="tel:09634761540">
+            09634761540
+          </a>
+        </p>
+
+        <p>
+          <span class="contact-info-icon">♙</span>
+          <span>
+            329 Molawin St. Sabang Lipa City, Batangas
+          </span>
+        </p>
+      </address>
+
+      <a href="mailto:hannamaebaliwag@gmail.com" class="send-message-button">
+        SEND MESSAGE ➤
+      </a>
+    </article>
+  </div>
+</section>
+      
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <a href="#home" class="footer-logo" aria-label="Go to home section">
+        <span class="logo-accent"></span>
+        <span class="logo-text">HM</span>
+      </a>
+
+      <p>© Credits 2026</p>
+      <p>Hanna Mae Baliwag</p>
+      <p>Portfolio</p>
+    </footer>
+  </div>
+
+  <!-- PROJECT MODAL / POP-UP -->
+  <dialog class="project-modal" id="projectModal">
+    <article class="project-modal-card">
+      <header class="project-modal-header" data-modal-watermark="LEARN ABOUT MY WORKS">
+        <h2 id="modalProjectTitle">RISK RANGER</h2>
+      </header>
+
+      <nav class="modal-tab-navigation" aria-label="Project information tabs">
+        <button type="button" class="modal-tab active-modal-tab">OVERVIEW</button>
+        <button type="button" class="modal-tab">FEATURES</button>
+        <button type="button" class="modal-tab">PROCESS</button>
+        <button type="button" class="modal-tab">SCHOOL</button>
+      </nav>
+
+      <section class="project-modal-overview">
+       <figure class="modal-project-visual">
+  <video
+    id="modalProjectVideo"
+    class="modal-project-video"
+    controls
+    muted
+    playsinline
+    poster="assets/project-1-thumb.jpg"
+  >
+    <source src="assets/project-1-video.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+</figure>
+
+        <div class="modal-project-details">
+          <h3>PROJECT INFORMATION</h3>
+
+          <dl>
+            <div>
+              <dt>Category:</dt>
+              <dd id="modalProjectCategory">School Project</dd>
+            </div>
+
+            <div>
+              <dt>Year :</dt>
+              <dd id="modalProjectYear">2026</dd>
+            </div>
+
+            <div>
+              <dt>Use:</dt>
+              <dd id="modalProjectUse">
+                Created as a school project focused on safety awareness and risk prevention.
+              </dd>
+            </div>
+          </dl>
+
+          <h4>Technologies Used :</h4>
+
+          <img
+            src="assets/tech-icons.png"
+            alt="Technologies used"
+            class="modal-tech-icons"
+          />
+        </div>
+      </section>
+
+      <section class="project-modal-results">
+        <article class="modal-list-card">
+          <h3>OBJECTIVES</h3>
+          <ul>
+            <li>Present project information in a clear layout</li>
+            <li>Apply basic design and technology concepts</li>
+            <li>Create an organized and user-friendly project output</li>
+          </ul>
+        </article>
+
+        <article class="modal-list-card">
+          <h3>KEY RESULTS</h3>
+          <ul>
+            <li>Completed a structured project presentation</li>
+            <li>Improved consistency in spacing, colors, and content</li>
+            <li>Strengthened my design and documentation skills</li>
+          </ul>
+        </article>
+      </section>
+
+      <footer class="project-modal-footer">
+        <button type="button" class="modal-close-button" id="closeProjectModal">
+          CLOSE
+        </button>
+      </footer>
+    </article>
+  </dialog>
+
+  <!-- connection ng JavaScript -->
+   <!-- CERTIFICATE MODAL / POP-UP -->
+<dialog class="certificate-modal" id="certificateModal">
+  <article class="certificate-modal-card">
+    <button type="button" class="certificate-close-button" id="closeCertificateModal">
+      ×
+    </button>
+
+    <h2 id="certificateModalTitle">Certificate</h2>
+
+    <figure class="certificate-image-wrapper">
+      <img
+        src="assets/cert-1.jpg"
+        alt="Selected certificate preview"
+        id="certificateModalImage"
+      />
+    </figure>
+  </article>
+</dialog>
+  <script src="script.js"></script>
+</body>
+</html>

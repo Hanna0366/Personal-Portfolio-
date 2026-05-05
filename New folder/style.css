@@ -1,0 +1,2958 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* dito mag-aadjust ng main width */
+
+:root {
+  --main-blue: #2f69e8;
+  --dark-blue: #180fc2;
+  --border-blue: #2766ff;
+  --card-blue: #d7ecff;
+  --page-bg: #f9fcff;
+  --text-dark: #050818;
+  --white: #ffffff;
+
+  /* ito yung lapad ng content sa laptop */
+  --section-width: min(92%, 1180px);
+}
+
+/* ==================================================
+   BASE
+================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Poppins", Arial, sans-serif;
+  background: #e7f1ff;
+  color: var(--text-dark);
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ==================================================
+   MAIN PAGE
+================================================== */
+
+.portfolio-page {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-top: 64px;
+  overflow: hidden;
+  background: var(--page-bg);
+}
+
+/* =============================================== NAVIGATION
+================================================== */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 64px;
+  background: #f8fbff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+/* logo sa nav and footer */
+.site-logo,
+.footer-logo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 40px;
+  background: #cce4ff;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* green part sa logo */
+.logo-accent {
+  position: absolute;
+  left: 0;
+  width: 38px;
+  height: 100%;
+  background: #d8ffe6;
+}
+
+/* HM text */
+.logo-text {
+  position: relative;
+  z-index: 1;
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 10px;
+  color: #0b16c7;
+  transform: translateY(-1px);
+}
+
+/* nav links */
+.site-navigation {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.navigation-list {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(24px, 4vw, 60px);
+  list-style: none;
+}
+
+.navigation-list a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.35px;
+  color: #050505;
+  white-space: nowrap;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.navigation-list a:hover,
+.navigation-list a:focus-visible {
+  color: var(--main-blue);
+  transform: translateY(-1px);
+}
+
+/* para kapag click sa nav, hindi matakpan ng fixed header */
+.hero-section,
+.section-block {
+  scroll-margin-top: 74px;
+}
+
+/* ==================================================
+   HERO SECTION
+   first section with photo and name
+================================================== */
+
+.hero-section {
+  position: relative;
+  min-height: calc(100vh - 64px);
+  background: linear-gradient(105deg, #a8c9fb 0%, #dcecff 57%, #f8fcff 100%);
+  overflow: hidden;
+}
+
+/* picture sa hero */
+.hero-portrait-wrapper {
+  position: absolute;
+  left: clamp(48px, 8vw, 130px);
+  bottom: 0;
+  width: clamp(260px, 30vw, 420px);
+  height: clamp(390px, 48vw, 560px);
+  overflow: hidden;
+}
+
+.hero-portrait {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* text sa hero */
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(46vw, 560px);
+  transform: translateY(-50%);
+}
+
+.hero-introduction {
+  font-size: clamp(14px, 1.5vw, 20px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: #28324a;
+}
+
+.hero-content h1 {
+  margin-top: 6px;
+  font-size: clamp(38px, 4.8vw, 64px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -1.5px;
+  color: #06091b;
+}
+
+.hero-role {
+  margin-top: 4px;
+  font-size: clamp(34px, 4.4vw, 58px);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #080fc9;
+}
+
+.hero-description {
+  width: min(100%, 500px);
+  margin-top: 10px;
+  font-size: clamp(14px, 1.4vw, 18px);
+  line-height: 1.35;
+  font-weight: 400;
+  color: #181a27;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 22px;
+}
+
+/* ==================================================
+   BUTTONS
+================================================== */
+
+.primary-button,
+.secondary-button,
+.load-more-button,
+.send-message-button,
+.modal-close-button,
+.filter-button,
+.modal-tab {
+  border: 1px solid var(--border-blue);
+  border-radius: 8px;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 38px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.primary-button {
+  color: #ffffff;
+  background: var(--main-blue);
+}
+
+.secondary-button {
+  color: var(--main-blue);
+  background: transparent;
+}
+
+.primary-button:hover,
+.primary-button:focus-visible,
+.load-more-button:hover,
+.load-more-button:focus-visible,
+.send-message-button:hover,
+.send-message-button:focus-visible,
+.modal-close-button:hover,
+.modal-close-button:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(40, 103, 231, 0.35);
+  background: #0d38d8;
+  color: #ffffff;
+}
+
+.secondary-button:hover,
+.secondary-button:focus-visible,
+.filter-button:hover,
+.filter-button:focus-visible,
+.modal-tab:hover,
+.modal-tab:focus-visible {
+  background: var(--main-blue);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(40, 103, 231, 0.25);
+}
+
+/* ==================================================
+   SECTION TITLES
+   ABOUT ME / SKILLS / PROJECTS etc.
+================================================== */
+
+.section-block {
+  position: relative;
+  background: var(--page-bg);
+}
+
+.section-heading {
+  position: relative;
+  z-index: 1;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #0911d0;
+}
+
+.section-heading::before {
+  content: attr(data-watermark);
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  z-index: -1;
+  transform: translateX(-50%);
+  width: max-content;
+  white-space: nowrap;
+  text-align: center;
+  font-size: clamp(44px, 5.5vw, 72px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: rgba(47, 132, 255, 0.13);
+  pointer-events: none;
+}
+
+.section-heading h2 {
+  position: relative;
+  z-index: 2;
+  min-width: max-content;
+  padding: 0 18px;
+  font-size: clamp(24px, 2.8vw, 34px);
+  line-height: 1;
+  font-weight: 700;
+  color: #0a10c9;
+  background: var(--page-bg);
+}
+
+.section-line {
+  height: 5px;
+  flex: 1;
+  background: #2e73ff;
+}
+
+.section-dot {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  border-radius: 50%;
+  background: #2e73ff;
+}
+
+/* ==================================================
+   ABOUT SECTION
+================================================== */
+
+.about-section {
+  padding-bottom: 56px;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  column-gap: 72px;
+  width: var(--section-width);
+  margin: 34px auto 0;
+  align-items: center;
+}
+
+.experience-badge {
+  position: relative;
+  width: 290px;
+  height: 300px;
+  overflow: hidden;
+  color: #ffffff;
+  background: #2c67e9;
+  border-radius: 0 16px 16px 0;
+  box-shadow: 0 12px 35px rgba(19, 50, 150, 0.18);
+}
+
+.badge-name {
+  position: absolute;
+  left: 26px;
+  top: 25px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 48px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.badge-number {
+  position: absolute;
+  left: 72px;
+  top: 8px;
+  font-size: 268px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -18px;
+}
+
+.badge-caption {
+  position: absolute;
+  left: 137px;
+  bottom: 48px;
+  font-size: 12px;
+}
+
+.about-text-card {
+  padding-top: 0;
+}
+
+.about-text-card h3 {
+  margin-bottom: 26px;
+  font-size: 36px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.about-text-card h3 span {
+  color: #0b10d1;
+}
+
+.about-text-card p {
+  width: 100%;
+  max-width: 620px;
+  font-size: 16px;
+  line-height: 1.55;
+  text-align: justify;
+  color: #02040b;
+}
+/* ==================================================
+   EDUCATION AND EXPERTISE
+================================================== */
+
+.education-expertise-section {
+  padding-bottom: 70px;
+}
+
+.compact-heading {
+  height: 88px;
+  align-items: end;
+  padding-bottom: 12px;
+  overflow: hidden;
+}
+
+.compact-heading::before {
+  top: 0;
+  font-size: clamp(44px, 5.8vw, 72px);
+  color: rgba(47, 132, 255, 0.13);
+}
+
+.compact-heading h2 {
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 500;
+  background: transparent;
+}
+
+.info-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(280px, 420px));
+  gap: clamp(44px, 8vw, 110px);
+  justify-content: center;
+  width: var(--section-width);
+  margin: 24px auto 0;
+}
+
+.info-card {
+  position: relative;
+  min-height: 285px;
+  overflow: hidden;
+  background: var(--card-blue);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(49, 104, 213, 0.12);
+}
+
+.info-card-header {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  border-bottom: 1px solid rgba(80, 133, 190, 0.24);
+}
+
+.round-icon {
+  width: 46px;
+  height: 46px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #2d66ed;
+  color: #0712be;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.expertise-icon {
+  color: #0612bd;
+  background: #2f69e8;
+}
+
+.info-card h3 {
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 500;
+  color: #0d4dff;
+}
+
+.education-list,
+.expertise-list {
+  list-style: none;
+}
+
+.education-list {
+  padding: 10px 18px 0 14px;
+}
+
+.education-list li {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 6px;
+  border-bottom: 1px solid rgba(72, 118, 172, 0.23);
+}
+
+.education-list span {
+  font-size: 12px;
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+.education-list strong {
+  width: 88px;
+  min-height: 24px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #ffffff;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 500;
+  text-align: center;
+  padding: 0 4px;
+}
+
+.expertise-list {
+  padding: 8px 18px 0;
+}
+
+.expertise-list li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+  border-bottom: 1px solid rgba(72, 118, 172, 0.28);
+}
+
+.expertise-thumb {
+  width: 32px;
+  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.ux-icon {
+  background: linear-gradient(135deg, #ff9d2e, #54d7ff);
+}
+
+.app-icon {
+  background: linear-gradient(135deg, #ff5a77, #6ba7ff);
+}
+
+.web-icon {
+  background: linear-gradient(135deg, #45c4ff, #ffac37);
+}
+
+.wire-icon {
+  background: linear-gradient(135deg, #ff4c5f, #2f69e8);
+}
+
+.expertise-list strong {
+  display: block;
+  font-size: 13px;
+  line-height: 1;
+  color: #080a0d;
+}
+
+.expertise-list small {
+  display: block;
+  margin-top: 4px;
+  font-size: 9px;
+  line-height: 1.2;
+  color: #2c3141;
+}
+
+.load-more-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--main-blue);
+  color: #ffffff;
+  border-color: var(--main-blue);
+  font-weight: 500;
+}
+
+.small-load-button {
+  position: absolute;
+  right: 50%;
+  bottom: 14px;
+  width: 130px;
+  height: 24px;
+  border-radius: 12px;
+  font-size: 10px;
+  transform: translateX(50%);
+}
+
+/* ==================================================
+   SKILLS SECTION
+================================================== */
+
+.skills-section {
+  background: var(--page-bg);
+}
+
+.skills-heading {
+  height: 76px;
+  overflow: hidden;
+}
+
+.skills-heading::before {
+  top: -4px;
+}
+
+.skills-panel {
+  min-height: 520px;
+  padding: 46px 0 64px;
+  background: var(--dark-blue);
+  color: #ffffff;
+}
+
+.skills-panel > h3 {
+  width: max-content;
+  margin: 0 auto 42px;
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 700;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.95);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 260px 300px 260px;
+  gap: 46px;
+  width: var(--section-width);
+  margin: 0 auto;
+  justify-content: center;
+  align-items: start;
+}
+
+.skill-list-card {
+  min-height: 360px;
+  overflow: hidden;
+  border: 1px solid #80a3ff;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(58, 74, 212, 0.96), rgba(46, 42, 198, 0.9));
+}
+
+.skill-list-card h4 {
+  height: 56px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 400;
+  border-bottom: 1px solid rgba(220, 229, 255, 0.78);
+}
+
+.skill-list-card ul {
+  list-style: none;
+  padding: 10px 18px 0;
+}
+
+.skill-list-card li {
+  position: relative;
+  min-height: 34px;
+  padding: 7px 0 5px 28px;
+  border-bottom: 1px solid rgba(224, 235, 255, 0.65);
+  font-size: 13px;
+  line-height: 1.15;
+  font-weight: 300;
+}
+
+.skill-list-card li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 12px;
+}
+
+/* slideshow sa gitna */
+.skill-illustration-wrapper.skill-slideshow {
+  position: relative;
+  width: 300px;
+  height: 360px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #1b158f;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+}
+
+.skill-slide-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+
+.skill-slide-image.is-changing {
+  opacity: 0.35;
+  transform: scale(1.04);
+}
+
+.skill-slideshow .slider-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  width: 44px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 48px;
+  line-height: 1;
+  transform: translateY(-50%);
+  opacity: 0.9;
+  transition: background 180ms ease, transform 180ms ease, opacity 180ms ease;
+}
+
+.skill-slideshow .slider-arrow:hover,
+.skill-slideshow .slider-arrow:focus-visible {
+  background: rgba(255, 255, 255, 0.35);
+  opacity: 1;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.skill-slideshow .slider-arrow-left {
+  left: 0;
+}
+
+.skill-slideshow .slider-arrow-right {
+  right: 0;
+}
+
+.skill-slide-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  z-index: 6;
+  display: flex;
+  gap: 9px;
+  transform: translateX(-50%);
+}
+
+.skill-slide-dot {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  background: transparent;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.skill-slide-dot.active-skill-dot {
+  background: #ffffff;
+  transform: scale(1.18);
+}
+/* ==================================================
+   PROJECTS SECTION
+================================================== */
+
+.projects-section {
+  padding-bottom: 58px;
+}
+
+.projects-heading {
+  height: 86px;
+  overflow: hidden;
+}
+
+.projects-heading::before {
+  top: 0;
+}
+
+.project-filter-group {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 0;
+  margin-bottom: 34px;
+  flex-wrap: wrap;
+}
+
+.filter-button {
+  min-width: 140px;
+  height: 38px;
+  padding-inline: 18px;
+  border-radius: 10px;
+  color: #0d14c8;
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.filter-button.active-filter {
+  color: #ffffff;
+  background: var(--main-blue);
+}
+
+.project-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(280px, 390px));
+  gap: 56px 90px;
+  width: var(--section-width);
+  margin: 0 auto;
+  justify-content: center;
+}
+
+.project-card {
+  position: relative;
+  height: 340px;
+  overflow: hidden;
+  padding: 20px 18px 58px;
+  border: 2px solid var(--border-blue);
+  border-radius: 18px;
+  background: #d8edff;
+  text-align: center;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    opacity 200ms ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(31, 80, 177, 0.2);
+}
+
+.project-card.is-filtered-out {
+  display: none;
+}
+
+.project-card h3 {
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+  margin-top: 0;
+  font-size: 24px;
+  line-height: 1.05;
+  font-weight: 600;
+  color: #0754ff;
+}
+
+.project-card figure {
+  width: 220px;
+  height: 140px;
+  display: grid;
+  place-items: center;
+  margin: 14px auto 14px;
+  overflow: hidden;
+  background: #c2e4ff;
+}
+
+.project-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-card p {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: left;
+  color: #030615;
+}
+
+.view-project-button {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  width: 120px;
+  height: 32px;
+  margin: 0;
+  border: 1px solid var(--main-blue);
+  border-radius: 9px;
+  background: var(--main-blue);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  transform: translateX(-50%);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.view-project-button:hover,
+.view-project-button:focus-visible {
+  transform: translate(-50%, -2px);
+  box-shadow: 0 8px 18px rgba(40, 103, 231, 0.33);
+  background: #0d38d8;
+  color: #ffffff;
+}
+
+.project-load-button {
+  width: 150px;
+  height: 38px;
+  margin: 38px auto 0;
+  display: flex;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+/* ==================================================
+   EXPERIENCE SECTION
+================================================== */
+
+.experience-section {
+  background: var(--page-bg);
+}
+
+.experience-heading {
+  height: 88px;
+  overflow: hidden;
+}
+
+.experience-heading::before {
+  top: 0;
+}
+
+.experience-panel {
+  padding: 54px 0 58px;
+  background: var(--dark-blue);
+  color: #ffffff;
+}
+
+.experience-panel > h3 {
+  width: var(--section-width);
+  margin: 0 auto 42px;
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.experience-panel > h3::after {
+  content: "";
+  display: block;
+  width: 420px;
+  max-width: 100%;
+  height: 2px;
+  margin-top: 2px;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.journey-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 290px));
+  gap: 44px;
+  width: var(--section-width);
+  margin: 0 auto;
+  justify-content: center;
+}
+
+.journey-card {
+  min-height: 290px;
+  overflow: hidden;
+  border: 1px solid rgba(170, 192, 255, 0.9);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(59, 73, 213, 0.98), rgba(43, 39, 193, 0.95));
+}
+
+.journey-card h4 {
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-bottom: 1px solid rgba(223, 231, 255, 0.78);
+  font-size: 25px;
+  line-height: 1;
+  font-weight: 400;
+}
+
+.journey-card ul {
+  list-style: none;
+  padding: 10px 22px;
+}
+
+.journey-card li {
+  min-height: 30px;
+  padding-top: 7px;
+  border-bottom: 1px solid rgba(217, 229, 255, 0.5);
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.certification-section {
+  width: var(--section-width);
+  margin: 54px auto 0;
+}
+
+.certification-section h3 {
+  margin-bottom: 24px;
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
+.certification-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 70px;
+}
+
+.certification-item {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 16px;
+  align-items: center;
+  min-height: 46px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.certification-item:hover,
+.certification-item:focus-visible {
+  color: #b9e1ff;
+  transform: translateX(2px);
+}
+
+.certification-item img {
+  width: 52px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.certification-item span {
+  font-size: 13px;
+  line-height: 1.1;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.certification-load-button {
+  width: 150px;
+  height: 38px;
+  margin: 32px auto 0;
+  display: flex;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+/* ==================================================
+   CONTACT SECTION
+================================================== */
+
+.contact-section {
+  padding-bottom: 56px;
+}
+
+.contact-heading {
+  height: 84px;
+  overflow: hidden;
+}
+
+.contact-heading::before {
+  top: 0;
+}
+
+.contact-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(280px, 400px));
+  gap: clamp(50px, 10vw, 120px);
+  width: var(--section-width);
+  margin: 0 auto;
+  justify-content: center;
+}
+
+.contact-card {
+  min-height: 320px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--card-blue);
+  color: #0c0d1a;
+}
+
+.contact-card h3 {
+  height: 76px;
+  display: grid;
+  place-items: center;
+  border-bottom: 1px solid rgba(72, 118, 172, 0.16);
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 400;
+  color: #0754ff;
+}
+
+.contact-card ul {
+  list-style: none;
+  padding: 30px 34px 0;
+}
+
+.contact-card li {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 52px;
+  font-size: 14px;
+  font-style: normal;
+}
+
+.social-icon {
+  width: 36px;
+  height: 36px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.facebook-icon {
+  background: #1d75ef;
+}
+
+.instagram-icon {
+  background: radial-gradient(circle at 30% 100%, #ffd66b 0 20%, #f5546d 48%, #8741ff 85%);
+}
+
+.telegram-icon {
+  background: #1ba3df;
+  font-size: 20px;
+}
+
+.viber-icon {
+  background: #7452c8;
+  font-size: 18px;
+}
+
+.direct-contact-card {
+  padding-bottom: 28px;
+}
+
+.direct-contact-card address {
+  padding: 28px 32px 0;
+  font-style: normal;
+}
+
+.direct-contact-card p {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: center;
+  column-gap: 18px;
+  min-height: 52px;
+  font-size: 13px;
+  line-height: 1.25;
+  font-style: normal;
+}
+
+.direct-contact-card p > span:first-child {
+  width: 32px;
+  font-size: 24px;
+  text-align: center;
+}
+
+.direct-contact-card p a,
+.direct-contact-card p span:last-child {
+  display: block;
+  width: 100%;
+  word-break: normal;
+  overflow-wrap: normal;
+  line-height: 1.25;
+}
+
+.direct-contact-card p:last-child {
+  align-items: start;
+  margin-top: 6px;
+}
+
+.send-message-button {
+  width: 160px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 22px auto 0;
+  border-radius: 10px;
+  background: var(--main-blue);
+  border: 1px solid var(--main-blue);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ==================================================
+   FOOTER
+================================================== */
+
+.site-footer {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 64px;
+  border-top: 1px solid rgba(14, 54, 160, 0.05);
+  background: var(--page-bg);
+  color: #0b18c8;
+}
+
+.footer-logo {
+  flex: 0 0 120px;
+  height: 36px;
+}
+
+.site-footer p {
+  font-size: 10px;
+  line-height: 1;
+}
+/* ==================================================
+   PROJECT MODAL / POP-UP
+================================================== */
+
+.project-modal {
+  width: min(96vw, 1180px);
+  max-height: 94vh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.project-modal::backdrop {
+  background: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(2px);
+}
+
+.project-modal-card {
+  position: relative;
+  max-height: 94vh;
+  overflow: auto;
+  padding: 22px 45px 25px;
+  border: 3px solid #060606;
+  border-radius: 64px;
+  background: #f8f8f8;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.35);
+}
+
+.project-modal-header {
+  position: relative;
+  min-height: 86px;
+  display: grid;
+  place-items: center;
+  border-bottom: 3px solid #0b0b0b;
+  margin: -22px -45px 27px;
+  overflow: hidden;
+}
+
+.project-modal-header::before {
+  content: attr(data-modal-watermark);
+  position: absolute;
+  left: 38px;
+  top: 8px;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 0.9;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: rgba(47, 132, 255, 0.12);
+  white-space: nowrap;
+}
+
+.project-modal-header h2 {
+  position: relative;
+  z-index: 1;
+  padding-inline: 24px;
+  font-size: clamp(28px, 3.8vw, 58px);
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -1px;
+  color: #1119c9;
+  text-align: center;
+}
+
+.modal-tab-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.modal-tab {
+  height: 48px;
+  min-width: 148px;
+  padding: 0 27px;
+  border-width: 2px;
+  border-radius: 14px;
+  background: #2e67e8;
+  color: #ffffff;
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.modal-tab.active-modal-tab {
+  background: #ffffff;
+  color: #1720c8;
+  border-color: #1720c8;
+}
+
+.project-modal-overview {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.modal-project-visual {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #bfe4ff;
+}
+
+.modal-project-visual img {
+  width: 100%;
+  display: block;
+}
+
+.modal-project-details h3 {
+  margin-bottom: 12px;
+  font-size: clamp(27px, 3.4vw, 45px);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+}
+
+.modal-project-details dl {
+  display: grid;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.modal-project-details dl div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  gap: 18px;
+}
+
+.modal-project-details dt {
+  font-size: clamp(22px, 2.4vw, 35px);
+  line-height: 1;
+  font-weight: 600;
+}
+
+.modal-project-details dd {
+  min-height: 38px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid #373737;
+  font-size: clamp(16px, 1.7vw, 28px);
+  line-height: 1.1;
+  font-weight: 300;
+  color: #282828;
+}
+
+.modal-project-details h4 {
+  margin-bottom: 12px;
+  font-size: clamp(22px, 2.5vw, 36px);
+  line-height: 1;
+  font-weight: 600;
+}
+
+.modal-tech-icons {
+  width: min(100%, 560px);
+  display: block;
+}
+
+.project-modal-results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  margin-top: 42px;
+}
+
+.modal-list-card {
+  min-height: 212px;
+  padding: 18px 60px 22px;
+  border: 2px solid #4e61ff;
+  border-radius: 20px;
+  background: #eaf4ff;
+}
+
+.modal-list-card h3 {
+  margin-bottom: 13px;
+  text-align: center;
+  font-size: clamp(31px, 3.3vw, 46px);
+  line-height: 1;
+  font-weight: 500;
+  color: #1720c8;
+}
+
+.modal-list-card ul {
+  list-style: none;
+}
+
+.modal-list-card li {
+  position: relative;
+  min-height: 48px;
+  padding-left: 65px;
+  border-bottom: 2px solid #2e49ff;
+  font-size: clamp(18px, 2vw, 30px);
+  line-height: 1.25;
+  font-weight: 300;
+  color: #2d2d2d;
+}
+
+.modal-list-card li + li {
+  margin-top: 8px;
+}
+
+.modal-list-card li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: #1411c2;
+  color: #ffffff;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.project-modal-footer {
+  display: grid;
+  place-items: center;
+  margin-top: 32px;
+}
+
+.modal-close-button {
+  width: 178px;
+  height: 51px;
+  border-radius: 13px;
+  background: var(--main-blue);
+  color: #ffffff;
+  border-color: var(--main-blue);
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 500;
+}
+
+/* ==================================================
+   TABLET RESPONSIVE
+================================================== */
+
+@media (max-width: 1050px) {
+  :root {
+    --section-width: min(92%, 900px);
+  }
+
+  .site-header {
+    padding: 0 28px;
+  }
+
+  .navigation-list {
+    gap: 24px;
+  }
+
+  .hero-portrait-wrapper {
+    width: 300px;
+    height: 460px;
+  }
+
+  .hero-content {
+    left: 46%;
+    width: 430px;
+  }
+
+  .hero-content h1 {
+    font-size: 46px;
+  }
+
+  .hero-role {
+    font-size: 42px;
+  }
+
+  .hero-description {
+    width: 390px;
+  }
+
+  .skills-grid {
+    grid-template-columns: 230px 260px 230px;
+    gap: 28px;
+  }
+
+  .skill-illustration-wrapper.skill-slideshow {
+    width: 260px;
+    height: 330px;
+  }
+
+  .project-card-grid {
+    gap: 42px;
+  }
+
+  .journey-card-grid {
+    grid-template-columns: repeat(3, minmax(190px, 240px));
+    gap: 24px;
+  }
+}
+
+/* ==================================================
+   MOBILE RESPONSIVE
+================================================== */
+
+@media (max-width: 767px) {
+  :root {
+    --section-width: min(90%, 320px);
+  }
+
+  .portfolio-page {
+    width: 100%;
+    padding-top: 54px;
+  }
+
+  .site-header {
+    height: 54px;
+    padding: 0 14px;
+  }
+
+  .site-logo,
+  .footer-logo {
+    width: 72px;
+    height: 28px;
+  }
+
+  .logo-accent {
+    width: 24px;
+  }
+
+  .logo-text {
+    font-size: 16px;
+    letter-spacing: 5px;
+  }
+
+  .navigation-list {
+    gap: clamp(8px, 2.4vw, 14px);
+  }
+
+  .navigation-list a {
+    font-size: clamp(7px, 1.9vw, 10px);
+  }
+
+  .hero-section,
+  .section-block {
+    scroll-margin-top: 58px;
+  }
+
+  .hero-section {
+    min-height: 320px;
+  }
+
+  .hero-portrait-wrapper {
+    left: 4vw;
+    width: 38vw;
+    height: 270px;
+    max-width: 170px;
+  }
+
+  .hero-content {
+    top: 88px;
+    left: 43vw;
+    width: 52vw;
+    transform: none;
+  }
+
+  .hero-introduction {
+    font-size: 9px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(20px, 5vw, 26px);
+  }
+
+  .hero-role {
+    font-size: clamp(18px, 4.8vw, 25px);
+  }
+
+  .hero-description {
+    width: 95%;
+    font-size: clamp(7px, 1.9vw, 9px);
+  }
+
+  .hero-actions {
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    width: 78px;
+    height: 20px;
+    font-size: 7px;
+  }
+
+  .section-heading {
+    height: 42px;
+  }
+
+  .section-heading::before {
+    top: -2px;
+    font-size: clamp(28px, 8vw, 38px);
+  }
+
+  .section-heading h2 {
+    font-size: 18px;
+    padding: 0 8px;
+  }
+
+  .section-line {
+    height: 3px;
+  }
+
+  .section-dot {
+    width: 9px;
+    height: 9px;
+    flex-basis: 9px;
+  }
+
+  .about-content {
+    grid-template-columns: 120px 1fr;
+    gap: 18px;
+    margin-top: 18px;
+  }
+
+  .experience-badge {
+    width: 112px;
+    height: 140px;
+  }
+
+  .badge-name {
+    left: -4px;
+    top: 70px;
+    font-size: 22px;
+  }
+
+  .badge-number {
+    left: 16px;
+    top: 0;
+    font-size: 128px;
+    letter-spacing: -8px;
+  }
+
+  .badge-caption {
+    left: 44px;
+    bottom: 10px;
+    font-size: 5.6px;
+  }
+
+  .about-text-card h3 {
+    font-size: 18px;
+    margin-bottom: 9px;
+  }
+
+  .about-text-card p {
+    max-width: 100%;
+    font-size: 6.3px;
+    line-height: 1.35;
+  }
+
+  .compact-heading {
+    height: 44px;
+  }
+
+  .compact-heading::before {
+    font-size: 34px;
+  }
+
+  .compact-heading h2 {
+    font-size: 16px;
+  }
+
+  .info-card-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .info-card {
+    min-height: 150px;
+  }
+
+  .info-card-header {
+    height: 40px;
+  }
+
+  .round-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .info-card h3 {
+    font-size: 15px;
+  }
+
+  .education-list li {
+    min-height: 22px;
+  }
+
+  .education-list span {
+    font-size: 6px;
+  }
+
+  .education-list strong {
+    width: 58px;
+    height: 14px;
+    font-size: 5px;
+  }
+
+  .expertise-list li {
+    min-height: 26px;
+  }
+
+  .expertise-list strong {
+    font-size: 6.5px;
+  }
+
+  .expertise-list small {
+    font-size: 4.2px;
+  }
+
+  .skills-panel {
+    min-height: auto;
+    padding: 24px 18px 32px;
+  }
+
+  .skills-panel > h3 {
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: 24px;
+    text-align: center;
+    font-size: 18px;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    justify-items: center;
+  }
+
+  .skill-list-card {
+    width: min(220px, 82vw);
+    min-height: 210px;
+  }
+
+  .skill-list-card h4 {
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .skill-list-card li {
+    min-height: 20px;
+    font-size: 7.5px;
+  }
+
+  .skill-illustration-wrapper.skill-slideshow {
+    width: min(230px, 82vw);
+    height: 260px;
+  }
+
+  .project-card-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .project-card {
+    height: 220px;
+    padding: 12px 12px 44px;
+  }
+
+  .project-card h3 {
+    font-size: 16px;
+    min-height: 28px;
+  }
+
+  .project-card figure {
+    width: 145px;
+    height: 86px;
+  }
+
+  .project-card p {
+    font-size: 7px;
+  }
+
+  .view-project-button {
+    width: 82px;
+    height: 22px;
+    font-size: 8px;
+  }
+
+  .experience-panel {
+    padding: 28px 18px 34px;
+  }
+
+  .experience-panel > h3 {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    text-align: center;
+    font-size: 17px;
+  }
+
+  .experience-panel > h3::after {
+    width: 100%;
+  }
+
+  .journey-card-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .journey-card {
+    min-height: 190px;
+  }
+
+  .journey-card h4 {
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .journey-card li {
+    min-height: 20px;
+    font-size: 6.8px;
+  }
+
+  .certification-section {
+    width: min(90%, 320px);
+  }
+
+  .certification-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .certification-item span {
+    font-size: 7px;
+  }
+
+  .contact-card-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .contact-card {
+    min-height: 190px;
+  }
+
+  .contact-card h3 {
+    height: 44px;
+    font-size: 17px;
+  }
+
+  .contact-card li {
+    font-size: 8px;
+    min-height: 34px;
+  }
+
+  .direct-contact-card p {
+    font-size: 7.3px;
+    min-height: 34px;
+  }
+
+  .site-footer {
+    min-height: 28px;
+    padding: 0 8px;
+    gap: 8px;
+  }
+
+  .footer-logo {
+    flex-basis: 72px;
+    height: 24px;
+  }
+
+  .site-footer p {
+    font-size: 5.2px;
+  }
+
+  .project-modal {
+    width: 94vw;
+  }
+
+  .project-modal-card {
+    border-radius: 28px;
+    padding: 16px 18px 20px;
+  }
+
+  .project-modal-header {
+    margin: -16px -18px 20px;
+    min-height: 62px;
+  }
+
+  .project-modal-header h2 {
+    padding-inline: 16px;
+    font-size: 27px;
+    letter-spacing: -0.5px;
+  }
+
+  .modal-tab-navigation {
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .modal-tab {
+    min-width: 112px;
+    height: 38px;
+    font-size: 16px;
+  }
+
+  .project-modal-overview,
+  .project-modal-results {
+    grid-template-columns: 1fr;
+  }
+
+  .project-modal-results {
+    gap: 18px;
+  }
+
+  .modal-list-card {
+    padding: 16px 22px 18px;
+    min-height: 180px;
+  }
+
+  .modal-list-card li {
+    padding-left: 48px;
+  }
+
+  .modal-list-card li::before {
+    width: 34px;
+    height: 34px;
+    font-size: 25px;
+  }
+
+  .modal-close-button {
+    width: 140px;
+    height: 43px;
+    font-size: 21px;
+  }
+}
+
+/* ito yung sure na magkatabi sa laptop,
+   tapos magiging stacked lang sa phone */
+
+.contact-section {
+  padding-bottom: 56px;
+  background: var(--page-bg);
+}
+
+.contact-heading {
+  height: 84px;
+  overflow: hidden;
+}
+
+.contact-heading::before {
+  top: 0;
+}
+
+/* ito mismo yung nagpapagkatabi sa dalawang cards */
+.contact-section .contact-card-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(280px, 400px)) !important;
+  gap: clamp(50px, 8vw, 100px) !important;
+  width: min(92%, 1000px) !important;
+  margin: 0 auto !important;
+  justify-content: center !important;
+  align-items: start !important;
+}
+
+/* card design */
+.contact-section .contact-card {
+  width: 100% !important;
+  min-height: 320px !important;
+  overflow: hidden !important;
+  border-radius: 16px !important;
+  background: var(--card-blue) !important;
+  color: #0c0d1a !important;
+}
+
+/* title sa loob ng card */
+.contact-section .contact-card h3 {
+  height: 76px !important;
+  display: grid !important;
+  place-items: center !important;
+  border-bottom: 1px solid rgba(72, 118, 172, 0.16) !important;
+  font-size: 28px !important;
+  line-height: 1 !important;
+  font-weight: 400 !important;
+  color: #0754ff !important;
+}
+
+/* social media spacing */
+.social-media-list {
+  list-style: none !important;
+  padding: 30px 34px 0 !important;
+}
+
+.social-media-list li {
+  display: flex !important;
+  align-items: center !important;
+  gap: 20px !important;
+  min-height: 52px !important;
+  font-size: 14px !important;
+  font-style: normal !important;
+}
+
+.social-media-list a {
+  color: #0c0d1a !important;
+  text-decoration: none !important;
+}
+
+.social-media-list a:hover {
+  color: var(--main-blue) !important;
+  text-decoration: underline !important;
+}
+
+/* social icons */
+.social-icon {
+  width: 36px !important;
+  height: 36px !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  font-size: 22px !important;
+  line-height: 1 !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  flex-shrink: 0 !important;
+}
+
+.facebook-icon {
+  background: #1d75ef !important;
+}
+
+.instagram-icon {
+  background: radial-gradient(circle at 30% 100%, #ffd66b 0 20%, #f5546d 48%, #8741ff 85%) !important;
+}
+
+.telegram-icon {
+  background: #1ba3df !important;
+  font-size: 20px !important;
+}
+
+.viber-icon {
+  background: #7452c8 !important;
+  font-size: 18px !important;
+}
+
+/* contact me spacing */
+.contact-info-list {
+  padding: 28px 32px 0 !important;
+  font-style: normal !important;
+}
+
+.contact-info-list p {
+  display: grid !important;
+  grid-template-columns: 32px 1fr !important;
+  align-items: center !important;
+  column-gap: 18px !important;
+  min-height: 52px !important;
+  font-size: 13px !important;
+  line-height: 1.25 !important;
+  font-style: normal !important;
+}
+
+.contact-info-icon {
+  width: 32px !important;
+  font-size: 24px !important;
+  text-align: center !important;
+}
+
+.contact-info-list a,
+.contact-info-list span:last-child {
+  display: block !important;
+  width: 100% !important;
+  color: #0c0d1a !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  line-height: 1.25 !important;
+}
+
+.contact-info-list a:hover {
+  color: var(--main-blue) !important;
+  text-decoration: underline !important;
+}
+
+/* send message button */
+.contact-section .send-message-button {
+  width: 160px !important;
+  height: 38px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 22px auto 0 !important;
+  border-radius: 10px !important;
+  background: var(--main-blue) !important;
+  border: 1px solid var(--main-blue) !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+.contact-section .send-message-button:hover {
+  background: #0d38d8 !important;
+  transform: translateY(-2px) !important;
+}
+
+/* phone view: dito lang sila magiging stacked */
+@media (max-width: 767px) {
+  .contact-section .contact-card-grid {
+    grid-template-columns: 1fr !important;
+    width: min(90%, 320px) !important;
+    gap: 24px !important;
+  }
+
+  .contact-section .contact-card {
+    min-height: 190px !important;
+  }
+
+  .contact-section .contact-card h3 {
+    height: 44px !important;
+    font-size: 17px !important;
+  }
+
+  .social-media-list {
+    padding: 18px 24px 0 !important;
+  }
+
+  .social-media-list li {
+    min-height: 34px !important;
+    font-size: 8px !important;
+    gap: 12px !important;
+  }
+
+  .social-icon {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 14px !important;
+  }
+
+  .contact-info-list {
+    padding: 18px 24px 0 !important;
+  }
+
+  .contact-info-list p {
+    grid-template-columns: 24px 1fr !important;
+    column-gap: 12px !important;
+    min-height: 34px !important;
+    font-size: 7.3px !important;
+  }
+
+  .contact-info-icon {
+    width: 24px !important;
+    font-size: 16px !important;
+  }
+
+  .contact-section .send-message-button {
+    width: 110px !important;
+    height: 26px !important;
+    font-size: 8px !important;
+  }
+}
+/* ==================================================
+   HERO SECTION FIX
+   ito para one line yung name and role,
+   tapos konting laki ng picture
+================================================== */
+
+@media (min-width: 768px) {
+  /* pinalaki konti yung picture sa hero */
+  .hero-portrait-wrapper {
+    left: clamp(55px, 7vw, 120px);
+    width: clamp(330px, 34vw, 500px);
+    height: clamp(480px, 52vw, 650px);
+  }
+
+  /* pinalawak yung text area para hindi maputol */
+  .hero-content {
+    left: 49%;
+    width: min(48vw, 720px);
+  }
+
+  /* Hanna Mae Baliwag dapat one line */
+  .hero-content h1 {
+    white-space: nowrap;
+    font-size: clamp(44px, 4.6vw, 72px);
+    line-height: 1;
+  }
+
+  /* Student Designer dapat one line */
+  .hero-role {
+    white-space: nowrap;
+    font-size: clamp(40px, 4.4vw, 68px);
+    line-height: 1;
+  }
+
+  /* paragraph under role */
+  .hero-description {
+    width: min(100%, 620px);
+    font-size: clamp(15px, 1.35vw, 19px);
+  }
+}
+
+
+@media (min-width: 768px) {
+  /* buong layout ng about section */
+  .about-content {
+    grid-template-columns: 330px 1fr;
+    column-gap: 70px;
+    align-items: center;
+  }
+
+  /* buong blue box */
+  .experience-badge {
+    width: 300px;
+    height: 300px;
+    border-radius: 0 18px 18px 0;
+  }
+
+  /* HANNA MAE vertical text */
+  .badge-name {
+    writing-mode: horizontal-tb;
+    white-space: nowrap;
+    position: absolute;
+    left: 26px;
+    bottom: 25px;
+    top: auto;
+    width: max-content;
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transform: rotate(-90deg);
+    transform-origin: left bottom;
+  }
+
+  /* number 17 */
+  .badge-number {
+    left: 72px;
+    top: 8px;
+    font-size: 250px;
+    line-height: 0.95;
+    letter-spacing: -14px;
+  }
+
+  /* Years of Experience */
+  .badge-caption {
+    left: 137px;
+    bottom: 48px;
+    width: max-content;
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 768px) {
+  .badge-name {
+    left: 42px;        /* dagdagan = move right, bawasan = move left */
+    bottom: 28px;      /* dagdagan = move up, bawasan = move down */
+    font-size: 38px;   /* palakihin/bawasan yung HANNA MAE */
+    letter-spacing: 1px;
+  }
+
+  .badge-number {
+    left: 78px;        /* move right yung 17 */
+    top: 10px;         /* move down yung 17 */
+    font-size: 245px;  /* laki ng 17 */
+  }
+
+  .badge-caption {
+    left: 142px;       /* move right yung Years of Experience */
+    bottom: 52px;      /* move up yung Years of Experience */
+    font-size: 12px;
+  }
+}
+/* ==================================================
+   CERTIFICATE POP-UP
+   ito yung modal kapag pinindot yung certificate
+================================================== */
+
+/* ginawa nating button yung certificate item kaya tinanggal default button style */
+.certification-item {
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* hover effect ng certificate item */
+.certification-item:hover,
+.certification-item:focus-visible {
+  color: #b9e1ff;
+  transform: translateX(4px);
+}
+
+/* modal mismo */
+.certificate-modal {
+  width: min(92vw, 850px);
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* dark background sa likod */
+.certificate-modal::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(2px);
+}
+
+/* white card sa loob ng modal */
+.certificate-modal-card {
+  position: relative;
+  max-height: 92vh;
+  overflow: auto;
+  padding: 28px;
+  border-radius: 22px;
+  background: #f8fbff;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.35);
+}
+
+/* certificate title */
+.certificate-modal-card h2 {
+  margin-bottom: 18px;
+  padding-right: 45px;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: #0a10c9;
+}
+
+/* close button */
+.certificate-close-button {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--main-blue);
+  border-radius: 50%;
+  background: var(--main-blue);
+  color: #ffffff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.certificate-close-button:hover,
+.certificate-close-button:focus-visible {
+  background: #0d38d8;
+  transform: scale(1.08);
+}
+
+/* image container */
+.certificate-image-wrapper {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #d7ecff;
+}
+
+/* mismong certificate image */
+.certificate-image-wrapper img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* phone adjustment */
+@media (max-width: 767px) {
+  .certificate-modal {
+    width: 94vw;
+  }
+
+  .certificate-modal-card {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .certificate-modal-card h2 {
+    font-size: 18px;
+  }
+
+  .certificate-close-button {
+    width: 30px;
+    height: 30px;
+    font-size: 22px;
+  }
+}
+/* ito yung extra certificates na lalabas kapag click LOAD MORE
+ */
+
+.hidden-certificate {
+  display: none !important;
+}
+
+.hidden-certificate.show-certificate {
+  display: grid !important;
+}
+/*HIDDEN CERTIFICATES
+   extra certificates hidden muna, lalabas pag click load more
+ */
+
+.hidden-certificate {
+  display: none !important;
+}
+
+.hidden-certificate.show-certificate {
+  display: grid !important;
+}
+/*CERTIFICATE LOAD MORE FIX
+   hidden muna cert-7 and cert-8
+*/
+
+.extra-certificate {
+  display: none !important;
+}
+
+#certificateGrid.certificates-expanded .extra-certificate {
+  display: grid !important;
+}
+/* ==================================================
+   CERTIFICATE LOAD MORE FIX
+   hidden muna cert-7 and cert-8
+================================================== */
+
+.extra-certificate {
+  display: none !important;
+}
+
+#certificateGrid.certificates-expanded .extra-certificate {
+  display: grid !important;
+}
+/* ==================================================
+   NAVIGATION SMALL ADJUSTMENT
+   ito para hindi masyadong wide yung navbar
+================================================== */
+
+@media (min-width: 768px) {
+  /* buong navbar */
+  .site-header {
+    height: 54px;          /* dating 64px, ginawa nating mas slim */
+    padding: 0 42px;      /* bawas side spacing */
+  }
+
+  /* space sa taas ng page dahil fixed nav siya */
+  .portfolio-page {
+    padding-top: 54px;
+  }
+
+  /* logo size */
+  .site-logo {
+    width: 105px;
+    height: 34px;
+  }
+
+  .logo-accent {
+    width: 32px;
+  }
+
+  .logo-text {
+    font-size: 23px;
+    letter-spacing: 8px;
+  }
+
+  /* spacing ng HOME ABOUT SKILLS etc */
+  .navigation-list {
+    gap: clamp(18px, 3vw, 42px); /* bawas gap */
+  }
+
+  /* para hindi matakpan section title kapag click nav */
+  .hero-section,
+  .section-block {
+    scroll-margin-top: 64px;
+  }
+}
+/* ==================================================
+   CONTACT BOX ALIGNMENT FIX
+   ito para pantay ang Social Media and Contact Me boxes
+================================================== */
+
+@media (min-width: 768px) {
+  .contact-section .contact-card-grid {
+    align-items: stretch !important;
+  }
+
+  .contact-section .contact-card {
+    height: 360px !important;      /* same height ng dalawang box */
+    min-height: 360px !important;
+  }
+
+  .social-media-card,
+  .direct-contact-card {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  /* para pantay ang title area ng dalawang card */
+  .contact-section .contact-card h3 {
+    height: 76px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* inaayos yung laman ng social media */
+  .social-media-list {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    padding-top: 0 !important;
+  }
+
+  /* inaayos yung laman ng contact me */
+  .contact-info-list {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    padding-top: 0 !important;
+  }
+
+  /* button sa contact me */
+  .contact-section .send-message-button {
+    margin: 0 auto 28px !important;
+  }
+}
+/* ==================================================
+   CERTIFICATION LOAD MORE BUTTON ADJUSTMENT
+   ito para mas umangat yung Load More button sa certification
+================================================== */
+
+.certification-load-button {
+  margin-top: 8px !important;          /* bawasan = mas tataas */
+  transform: translateY(-7px) !important; /* mas negative = mas tataas */
+}
+
+/* bawas din ng extra blue space sa ilalim ng experience/certification */
+.experience-panel {
+  padding-bottom: 28px !important; /* dating mas malaki, bawasan kung may sobra pang space */
+}
+/* ==================================================
+   ABOUT SECTION CENTER ALIGNMENT FIX
+   ito para centered yung 17 box and Who Am I content as one group
+================================================== */
+
+@media (min-width: 768px) {
+  .about-content {
+    width: min(92%, 1180px);
+    display: grid;
+    grid-template-columns: 330px minmax(520px, 680px);
+    column-gap: clamp(60px, 7vw, 110px);
+    justify-content: center;
+    align-items: center;
+    margin: 45px auto 70px;
+  }
+
+  /* blue 17 box */
+  .experience-badge {
+    justify-self: center;
+  }
+
+  /* Who Am I text block */
+  .about-text-card {
+    width: 100%;
+    max-width: 680px;
+    justify-self: center;
+    padding-top: 0;
+  }
+
+  .about-text-card h3 {
+    margin-bottom: 26px;
+  }
+
+  .about-text-card p {
+    width: 100%;
+    max-width: 680px;
+  }
+}
+/* ==================================================
+   CERTIFICATION CENTER + BUTTON POSITION FIX
+   ito para centered ang certification content
+   and mas mataas ang Load More button
+================================================== */
+
+@media (min-width: 768px) {
+  .certification-section {
+    width: min(86%, 980px) !important;
+    margin: 40px auto 0 !important; /* bawasan if gusto mo mas umakyat buong certification */
+  }
+
+  .certification-section h3 {
+    text-align: left !important;
+    margin-bottom: 26px !important;
+  }
+
+  .certification-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(300px, 420px)) !important;
+    column-gap: 110px !important;
+    row-gap: 22px !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  .certification-item {
+    width: 100% !important;
+    min-height: 48px !important;
+    display: grid !important;
+    grid-template-columns: 58px 1fr !important;
+    gap: 18px !important;
+    align-items: center !important;
+  }
+
+  .certification-item img {
+    width: 58px !important;
+    height: 40px !important;
+    object-fit: cover !important;
+  }
+
+  .certification-item span {
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+  }
+
+  .certification-load-button {
+    margin-top: 18px !important; /* bawasan = mas tataas */
+    transform: translateY(-12px) !important; /* mas negative = mas tataas */
+  }
+
+  .experience-panel {
+    padding-bottom: 36px !important; /* bawas blue space sa ilalim */
+  }
+}
+/* ==================================================
+   EXPERIENCE BLUE BOX HEIGHT ADJUSTMENT
+   ito para madagdagan yung blue area sa baba ng certification
+   and para i-adjust yung Load More button
+================================================== */
+
+@media (min-width: 768px) {
+  /* ito yung buong blue box ng Experience + Certification */
+  .experience-panel {
+    padding-bottom: 20px !important; /* para sa blue box sa baba */
+  }
+
+  /* ito yung position ng Load More button sa certification */
+  .certification-load-button {
+    margin-top: 24px !important; 
+    transform: translateY(-20) !important;
+  }
+}
+/* ==================================================
+   FOOTER CENTER ALIGNMENT FIX
+   ito para centered yung footer text,
+   pero yung logo pantay pa rin sa logo sa navbar
+================================================== */
+
+@media (min-width: 768px) {
+  .site-footer {
+    position: relative !important;
+    min-height: 54px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 28px !important;
+    padding: 0 42px !important; /* same padding as navbar */
+  }
+
+  .site-footer .footer-logo {
+    position: absolute !important;
+    left: 42px !important; /* pantay sa navbar logo */
+    width: 105px !important;
+    height: 34px !important;
+    flex: none !important;
+  }
+
+  .site-footer .logo-accent {
+    width: 32px !important;
+  }
+
+  .site-footer .logo-text {
+    font-size: 23px !important;
+    letter-spacing: 8px !important;
+  }
+
+  .site-footer p {
+    font-size: 11px !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+  }
+}
+/* ==================================================
+   ABOUT BADGE FLIP ANIMATION
+   ito yung 17 box na nagfi-flip kapag click
+================================================== */
+
+.flip-badge {
+  border: 0 !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  perspective: 1000px !important;
+  background: transparent !important;
+}
+
+/* loob ng card na nagro-rotate */
+.badge-inner {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform-style: preserve-3d !important;
+  transition: transform 650ms ease !important;
+}
+
+/* kapag clicked, magfi-flip */
+.flip-badge.badge-flipped .badge-inner {
+  transform: rotateY(180deg) !important;
+}
+
+/* front and back side */
+.badge-face {
+  position: absolute !important;
+  inset: 0 !important;
+  overflow: hidden !important;
+  border-radius: inherit !important;
+  backface-visibility: hidden !important;
+}
+
+/* front side blue card */
+.badge-front {
+  background: #2c67e9 !important;
+  color: #ffffff !important;
+}
+
+/* back side with photo */
+.badge-back {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  background: #d7ecff !important;
+  color: #0712be !important;
+  transform: rotateY(180deg) !important;
+}
+
+/* photo sa likod ng badge */
+.badge-photo {
+  width: 78% !important;
+  height: 72% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 14px !important;
+  border: 3px solid #ffffff !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* text sa likod */
+.badge-back-text {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #0a10c9 !important;
+}
+
+/* small hover effect */
+.flip-badge:hover .badge-inner {
+  filter: brightness(1.04);
+}
+/* ==================================================
+   FINAL FIX FOR ABOUT BADGE FLIP
+   ito para hindi mirrored yung 17 kapag nag-flip
+   and lalabas talaga yung photo sa likod
+================================================== */
+
+.flip-badge {
+  position: relative !important;
+  overflow: visible !important;
+  border: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  cursor: pointer !important;
+  perspective: 1200px !important;
+}
+
+/* ito yung umiikot na loob ng card */
+.flip-badge .badge-inner {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform-style: preserve-3d !important;
+  -webkit-transform-style: preserve-3d !important;
+  transition: transform 700ms ease !important;
+}
+
+/* kapag clicked */
+.flip-badge.badge-flipped .badge-inner {
+  transform: rotateY(180deg) !important;
+}
+
+/* front and back faces */
+.flip-badge .badge-face {
+  position: absolute !important;
+  inset: 0 !important;
+  overflow: hidden !important;
+  border-radius: inherit !important;
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+}
+
+/* front side: 17 badge */
+.flip-badge .badge-front {
+  z-index: 2 !important;
+  background: #2c67e9 !important;
+  color: #ffffff !important;
+  transform: rotateY(0deg) !important;
+}
+
+/* back side: photo */
+.flip-badge .badge-back {
+  z-index: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #d7ecff !important;
+  transform: rotateY(180deg) !important;
+  padding: 0 !important;
+}
+
+/* photo sa likod */
+.flip-badge .badge-photo {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: inherit !important;
+}
+
+/* optional text sa likod, hide muna para photo lang malinis */
+.flip-badge .badge-back-text {
+  display: none !important;
+}
+/* ==================================================
+   ito para bumaba nang konti yung pic sa likod ng 17 box
+================================================== */
+
+.flip-badge .badge-back {
+  padding-top: 14px !important;   /* dagdagan = mas bababa yung photo */
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+  padding-bottom: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.flip-badge .badge-photo {
+  width: 100% !important;
+  height: calc(100% - 14px) !important;
+  object-fit: cover !important;
+  object-position: center top !important; /* para makita yung ulo */
+  border-radius: 0 !important;
+}
+/* ==================================================
+   PROJECT 1 VIDEO SIZE FIX
+   ito para yung Project 1 video maging same size/feel ng Project 2
+================================================== */
+
+.project-1-modal-video {
+  width: 100% !important;
+  height: 390px !important; /* dagdagan = mas mataas, bawasan = mas mababa */
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 18px !important;
+}
+
+/* container ng video para same size din siya */
+.modal-project-visual:has(.project-1-modal-video) {
+  width: 100% !important;
+  min-height: 390px !important;
+  display: grid !important;
+  place-items: center !important;
+  background: #bfe4ff !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+}
